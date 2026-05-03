@@ -6,11 +6,12 @@ import ai from "../configs/ai.js";
 export const enhanceProfessionalSummary = async (req, res) => {
     try {
         const { userContent } = req.body;
+        console.log("Received content for enhancement:", userContent); // Debug log
 
         if(!userContent){
             return res.status(400).json({message: 'Missing required fields'})
         }
-
+console.log("Sending content to AI for enhancement...", process.env.OPENAI_MODEL) // Debug log
        const response = await ai.chat.completions.create({
             model: process.env.OPENAI_MODEL,
             messages: [
@@ -22,9 +23,13 @@ export const enhanceProfessionalSummary = async (req, res) => {
     ],
         })
 
+        console.log("AI response:", response) // Debug log
+
         const enhancedContent = response.choices[0].message.content;
+        console.log("Enhanced content:", enhancedContent) // Debug log
         return res.status(200).json({enhancedContent})
     } catch (error) {
+        console.error("Error enhancing professional summary:", error) // Debug log
         return res.status(400).json({message: error.message})
     }
 }
